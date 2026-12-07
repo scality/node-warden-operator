@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   release:
-    uses: scality/workflows/.github/workflows/release.yaml@1c3bb83b992d0a512c08755606ee6439b26c463b # v2.13.0
+    uses: scality/workflows/.github/workflows/release.yaml@91aee0c99e53989728f014997d548d1222911847 # v2.14.1
     with:
       version-type: ${{ inputs.version-type }}
       version-scope: ${{ inputs.version-scope }}
