@@ -1,6 +1,6 @@
 module github.com/scality/node-warden-operator
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/onsi/ginkgo/v2 v2.35.0
