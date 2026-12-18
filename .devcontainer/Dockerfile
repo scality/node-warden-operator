@@ -3,7 +3,7 @@ FROM mcr.microsoft.com/devcontainers/go:1.27-trixie@sha256:74f45fc4c2abe0de9a9ac
 # GOTOOLCHAIN=local. Take Go from the Dockerfile's golang image, so the
 # patch is pinned and matches go.mod.
 RUN rm -rf /usr/local/go
-COPY --from=golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 /usr/local/go /usr/local/go
+COPY --from=golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa /usr/local/go /usr/local/go
 
 USER vscode
 
@@ -11,7 +11,7 @@ USER vscode
 RUN sudo mkdir -p /usr/local/share/zsh/site-functions
 
 # renovate: datasource=github-releases depName=golangci/golangci-lint
-ARG GOLANGCI_VERSION=v2.15.0
+ARG GOLANGCI_VERSION=v2.16.0
 # Fetch the install script pinned to the release tag (not HEAD) before piping to sh.
 RUN curl -sSfL "https://raw.githubusercontent.com/golangci/golangci-lint/${GOLANGCI_VERSION}/install.sh" \
   | sudo sh -s -- -b /usr/local/bin ${GOLANGCI_VERSION} \
